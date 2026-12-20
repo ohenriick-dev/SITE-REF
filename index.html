@@ -1,0 +1,1804 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020611" />
+    <meta
+      name="description"
+      content="ColdyLabs - Desenvolvimento web com qualidade e segurança."
+    />
+    <title>ColdyLabs | Desenvolvimento Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ==============================
+           CONFIGURAÇÕES GERAIS
+        ============================== */
+
+      :root {
+        --bg: #020611;
+        --bg-card: rgba(8, 20, 43, 0.78);
+        --blue: #139fff;
+        --cyan: #39d5ff;
+        --text: #f4f8ff;
+        --muted: #a4b4cc;
+        --border: rgba(55, 160, 255, 0.23);
+        --max-width: 1200px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: min(var(--max-width), 90%);
+        margin: auto;
+      }
+
+      .section {
+        padding: 100px 0;
+        position: relative;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        margin-bottom: 15px;
+      }
+
+      .section-title span {
+        color: var(--blue);
+      }
+
+      .section-description {
+        color: var(--muted);
+        max-width: 650px;
+        font-size: 1rem;
+      }
+
+      .line {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(38, 164, 255, 0.5),
+          transparent
+        );
+      }
+
+      /* ==============================
+           CÉU ESTRELADO
+        ============================== */
+
+      .space-background {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+          linear-gradient(180deg, rgba(2, 5, 15, 0.25), #020611 95%),
+          url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=75")
+            center top / cover no-repeat;
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          radial-gradient(1px 1px at 15% 20%, white 100%, transparent),
+          radial-gradient(2px 2px at 40% 60%, white 100%, transparent),
+          radial-gradient(1px 1px at 70% 30%, white 100%, transparent),
+          radial-gradient(2px 2px at 85% 80%, white 100%, transparent),
+          radial-gradient(1px 1px at 50% 10%, white 100%, transparent);
+        background-size: 250px 250px;
+        opacity: 0.55;
+        animation: starsMove 40s linear infinite;
+      }
+
+      @keyframes starsMove {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 250px 500px;
+        }
+      }
+
+      /* ==============================
+           TOP BAR
+        ============================== */
+
+      .topbar {
+        position: relative;
+        z-index: 20;
+        border-bottom: 1px solid rgba(60, 150, 255, 0.2);
+        background: rgba(2, 6, 17, 0.6);
+        backdrop-filter: blur(10px);
+      }
+
+      .topbar-content {
+        min-height: 38px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .contact-text {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .social-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .social-links a {
+        font-size: 0.9rem;
+        color: var(--muted);
+        transition: 0.3s;
+      }
+
+      .social-links a:hover {
+        color: var(--cyan);
+      }
+
+      /* ==============================
+           HEADER
+        ============================== */
+
+      header {
+        position: relative;
+        z-index: 20;
+        background: rgba(2, 6, 17, 0.15);
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 100px;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand svg {
+        width: 50px;
+        height: 60px;
+      }
+
+      .brand-name {
+        font-size: 1.8rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+      }
+
+      .brand-name span {
+        color: var(--blue);
+      }
+
+      .brand-subtitle {
+        font-size: 0.68rem;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .icon-button {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: white;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        font-size: 1.1rem;
+        transition: 0.3s;
+      }
+
+      .icon-button:hover {
+        background: rgba(19, 159, 255, 0.15);
+        border-color: var(--blue);
+      }
+
+      /* ==============================
+           MENU
+        ============================== */
+
+      .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(380px, 90%);
+        height: 100vh;
+        z-index: 100;
+        padding: 100px 35px 35px;
+        background: rgba(3, 12, 30, 0.97);
+        border-left: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+        transition: right 0.4s ease;
+      }
+
+      .menu.active {
+        right: 0;
+      }
+
+      .menu-close {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+      }
+
+      .menu nav {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .menu nav a {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--muted);
+        transition: 0.3s;
+      }
+
+      .menu nav a:hover {
+        color: var(--cyan);
+        padding-left: 10px;
+      }
+
+      .menu-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+
+      .menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* ==============================
+           PESQUISA
+        ============================== */
+
+      .search-box {
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        width: min(350px, 90%);
+        display: none;
+        padding: 15px;
+        background: #071329;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        z-index: 30;
+      }
+
+      .search-box.active {
+        display: flex;
+        gap: 10px;
+      }
+
+      .search-box input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: white;
+      }
+
+      /* ==============================
+           HERO
+        ============================== */
+
+      .hero {
+        min-height: 620px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .hero-content {
+        width: min(850px, 90%);
+        position: relative;
+        z-index: 2;
+        padding: 80px 0;
+      }
+
+      .hero-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .hero-logo svg {
+        width: 115px;
+        height: 140px;
+        filter: drop-shadow(0 0 30px rgba(0, 150, 255, 0.35));
+        animation: icebergFloat 5s ease-in-out infinite;
+      }
+
+      @keyframes icebergFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        line-height: 1.05;
+        letter-spacing: -4px;
+        font-weight: 800;
+      }
+
+      .hero h1 span {
+        color: var(--blue);
+      }
+
+      .hero-subtitle {
+        margin-top: 20px;
+        color: #c0d0e8;
+        font-size: clamp(0.9rem, 2vw, 1.15rem);
+        letter-spacing: 1px;
+      }
+
+      .hero-description {
+        max-width: 600px;
+        margin: 25px auto;
+        color: var(--muted);
+      }
+
+      .scroll-indicator {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+      }
+
+      .scroll-indicator span {
+        font-size: 1.5rem;
+        color: var(--cyan);
+        animation: arrowDown 1.5s infinite;
+      }
+
+      @keyframes arrowDown {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(8px);
+        }
+      }
+
+      /* ==============================
+           SOBRE / PROJETO
+        ============================== */
+
+      .about {
+        background: linear-gradient(
+          180deg,
+          #020611 0%,
+          #030b1c 70%,
+          #04142c 100%
+        );
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 70px;
+        align-items: center;
+      }
+
+      .about-text p {
+        margin-top: 20px;
+        color: var(--muted);
+      }
+
+      .about-highlight {
+        border-left: 2px solid var(--blue);
+        padding-left: 20px;
+        margin-top: 30px;
+        color: #d8e9ff;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        margin-top: 30px;
+        border-radius: 50px;
+        border: 1px solid var(--blue);
+        color: white;
+        background: rgba(19, 159, 255, 0.06);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: 0.3s;
+      }
+
+      .button:hover {
+        background: var(--blue);
+        box-shadow: 0 0 25px rgba(19, 159, 255, 0.25);
+        transform: translateY(-2px);
+      }
+
+      /* ==============================
+           FLUXOGRAMA
+        ============================== */
+
+      .workflow {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+      }
+
+      .workflow-item {
+        position: relative;
+        text-align: center;
+        padding: 25px 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        transition: 0.3s;
+      }
+
+      .workflow-item:hover {
+        border-color: var(--cyan);
+        transform: translateY(-5px);
+        background: rgba(14, 36, 72, 0.8);
+      }
+
+      .workflow-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 20px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid var(--blue);
+        color: var(--cyan);
+        font-size: 1.5rem;
+        background: rgba(19, 159, 255, 0.08);
+      }
+
+      .workflow-item h3 {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .workflow-item p {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* ==============================
+           PORTFÓLIO
+        ============================== */
+
+      .portfolio {
+        background: linear-gradient(180deg, #030b1c, #020611);
+      }
+
+      .portfolio-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 35px;
+        align-items: center;
+        padding: 30px;
+        background: rgba(7, 19, 41, 0.8);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        transition: 0.3s;
+      }
+
+      .project-card:hover {
+        border-color: var(--blue);
+        box-shadow: 0 15px 50px rgba(0, 80, 200, 0.1);
+      }
+
+      .project-logo {
+        min-height: 220px;
+        background: #fff;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        padding: 25px;
+      }
+
+      .project-logo img {
+        max-height: 180px;
+        object-fit: contain;
+      }
+
+      .project-info h3 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+      }
+
+      .project-info p {
+        color: var(--muted);
+        max-width: 600px;
+      }
+
+      .project-tag {
+        display: inline-block;
+        color: var(--cyan);
+        border: 1px solid var(--border);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        margin-bottom: 15px;
+      }
+
+      /* ==============================
+           EQUIPE
+        ============================== */
+
+      .team {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          #020611 0%,
+          #04152d 40%,
+          #062b50 100%
+        );
+      }
+
+      .team::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1800&q=70")
+          center / cover;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      .team-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        margin-top: 50px;
+      }
+
+      .member-card {
+        background: rgba(3, 13, 30, 0.8);
+        border: 1px solid rgba(75, 166, 255, 0.3);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .member-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--cyan);
+        box-shadow: 0 15px 35px rgba(0, 100, 255, 0.12);
+      }
+
+      .member-photo {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        object-position: center;
+        background: #10213c;
+      }
+
+      .member-info {
+        padding: 20px 15px;
+        text-align: center;
+      }
+
+      .member-info h3 {
+        font-size: 1rem;
+      }
+
+      .member-age {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin: 5px 0 12px;
+      }
+
+      .member-role {
+        display: inline-block;
+        color: var(--cyan);
+        font-size: 0.7rem;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 5px 10px;
+        margin-bottom: 15px;
+      }
+
+      .member-description {
+        font-size: 0.75rem;
+        color: var(--muted);
+        min-height: 70px;
+      }
+
+      .member-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .member-links a {
+        font-size: 0.85rem;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .member-links a:hover {
+        color: var(--cyan);
+      }
+
+      /* ==============================
+           OCEANO PROFUNDO / FOOTER
+        ============================== */
+
+      .ocean-footer {
+        position: relative;
+        overflow: hidden;
+        padding: 100px 0 30px;
+        background:
+          linear-gradient(180deg, rgba(2, 13, 31, 0.45), rgba(1, 8, 20, 0.85)),
+          url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=75")
+            center / cover no-repeat;
+      }
+
+      .ocean-footer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          #062b50 0%,
+          rgba(3, 21, 45, 0.65) 20%,
+          rgba(1, 6, 17, 0.85) 100%
+        );
+        pointer-events: none;
+      }
+
+      .ocean-footer > .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 60px;
+      }
+
+      .footer-brand {
+        margin-bottom: 20px;
+      }
+
+      .footer-description {
+        font-size: 0.9rem;
+        color: #b4c7df;
+        max-width: 350px;
+      }
+
+      .footer-title {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        color: #b4c7df;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--cyan);
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+
+      .footer-social a:hover {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(65, 151, 255, 0.2);
+        padding-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        color: #8198b6;
+        font-size: 0.75rem;
+      }
+
+      /* ==============================
+           ACESSIBILIDADE
+        ============================== */
+
+      .accessibility-buttons {
+        position: fixed;
+        right: 20px;
+        bottom: 25px;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .accessibility-buttons button {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: #087de5;
+        color: white;
+        font-size: 1.2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+      }
+
+      .accessibility-buttons button:hover {
+        transform: scale(1.08);
+        background: var(--cyan);
+        color: #001020;
+      }
+
+      #backToTop {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+      }
+
+      #backToTop.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* ==============================
+           ANIMAÇÕES DE ENTRADA
+        ============================== */
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ==============================
+           RESPONSIVIDADE
+        ============================== */
+
+      @media (max-width: 1000px) {
+        .workflow {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .team-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .section {
+          padding: 70px 0;
+        }
+
+        .topbar-content {
+          justify-content: center;
+        }
+
+        .contact-text {
+          display: none;
+        }
+
+        .header-content {
+          min-height: 80px;
+        }
+
+        .brand svg {
+          width: 35px;
+          height: 45px;
+        }
+
+        .brand-name {
+          font-size: 1.4rem;
+        }
+
+        .brand-subtitle {
+          font-size: 0.55rem;
+        }
+
+        .hero {
+          min-height: 550px;
+        }
+
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+
+        .hero-logo svg {
+          width: 85px;
+          height: 110px;
+        }
+
+        .workflow {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .portfolio-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .project-card {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding: 20px;
+        }
+
+        .project-logo {
+          min-height: 180px;
+        }
+
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .member-photo {
+          height: 200px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .workflow {
+          grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .member-photo {
+          height: 300px;
+        }
+
+        .header-actions {
+          gap: 8px;
+        }
+
+        .icon-button {
+          width: 38px;
+          height: 38px;
+        }
+      }
+
+      /* Redução de movimento */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ==============================
+         CÉU ESTRELADO
+    ============================== -->
+
+    <div class="space-background"></div>
+    <div class="stars"></div>
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+      <div class="container topbar-content">
+        <span class="contact-text"> Entre em contato conosco </span>
+
+        <div class="social-links">
+          <a href="mailto:contato@coldylabs.com" aria-label="E-mail"> ✉ </a>
+
+          <a
+            href="https://instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            ◎
+          </a>
+
+          <a
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            ◉
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+
+    <header>
+      <div class="container header-content">
+        <a href="#inicio" class="brand">
+          <!-- LOGO ICEBERG SVG -->
+
+          <svg
+            viewBox="0 0 100 120"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Logo ColdyLabs"
+          >
+            <polygon points="50,2 96,43 50,118 4,43" fill="#38aaff" />
+            <polygon points="50,2 96,43 50,58 4,43" fill="#f3f8ff" />
+            <polygon points="50,2 50,58 4,43" fill="#9bdcff" />
+            <polygon points="50,58 96,43 50,118" fill="#075398" />
+            <polygon points="50,58 4,43 50,118" fill="#1688d8" />
+            <polygon points="50,2 50,58 96,43" fill="#d9f3ff" />
+          </svg>
+
+          <div>
+            <div class="brand-name">Coldy<span>Labs</span></div>
+
+            <div class="brand-subtitle">
+              Desenvolvimento Web com qualidade e segurança
+            </div>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-button" id="searchToggle" aria-label="Pesquisar">
+            ⌕
+          </button>
+
+          <button
+            class="icon-button"
+            id="menuToggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div class="search-box" id="searchBox">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Pesquisar no site..."
+          aria-label="Pesquisar no site"
+        />
+        <button
+          class="icon-button"
+          id="searchSubmit"
+          aria-label="Executar pesquisa"
+        >
+          ⌕
+        </button>
+      </div>
+    </header>
+
+    <!-- MENU LATERAL -->
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <aside class="menu" id="menu">
+      <button
+        class="icon-button menu-close"
+        id="menuClose"
+        aria-label="Fechar menu"
+      >
+        ✕
+      </button>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Nos conheça melhor</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#equipe">A Equipe</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </aside>
+
+    <!-- ==============================
+         MAIN
+    ============================== -->
+
+    <main>
+      <!-- HERO -->
+
+      <section class="hero" id="inicio">
+        <div class="container hero-content reveal">
+          <div class="hero-logo">
+            <svg
+              viewBox="0 0 100 120"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Iceberg"
+            >
+              <polygon points="50,2 96,43 50,118 4,43" fill="#38aaff" />
+              <polygon points="50,2 96,43 50,58 4,43" fill="#f3f8ff" />
+              <polygon points="50,2 50,58 4,43" fill="#9bdcff" />
+              <polygon points="50,58 96,43 50,118" fill="#075398" />
+              <polygon points="50,58 4,43 50,118" fill="#1688d8" />
+              <polygon points="50,2 50,58 96,43" fill="#d9f3ff" />
+            </svg>
+          </div>
+
+          <h1>Coldy<span>Labs</span></h1>
+
+          <p class="hero-subtitle">
+            DESENVOLVIMENTO WEB COM QUALIDADE E SEGURANÇA
+          </p>
+
+          <p class="hero-description">
+            Transformamos ideias em experiências digitais. Criamos soluções
+            elegantes, confiáveis e acessíveis para empresas, ONGs e projetos.
+          </p>
+
+          <a href="#sobre" class="scroll-indicator">
+            EXPLORE NOSSO UNIVERSO
+            <span>↓</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="line"></div>
+
+      <!-- SOBRE -->
+
+      <section class="section about" id="sobre">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <h2 class="section-title">
+                Conheça o nosso <span>projeto.</span>
+              </h2>
+
+              <p>
+                A ColdyLabs é uma startup composta por um grupo de 5 estudantes
+                de sistemas e tecnologia que têm como objetivo desenvolver sites
+                para pequenas empresas, ONGs e pessoas interessadas em publicar
+                seus trabalhos, projetos e ideias de maneira confiável, objetiva
+                e elegante.
+              </p>
+
+              <div class="about-highlight">
+                Nosso compromisso é acompanhar cada projeto cuidadosamente,
+                desde sua concepção até sua entrega.
+              </div>
+
+              <a href="#portfolio" class="button">
+                Conheça nossos projetos →
+              </a>
+            </div>
+
+            <!-- FLUXOGRAMA -->
+
+            <div class="workflow reveal">
+              <article class="workflow-item">
+                <div class="workflow-icon">◉</div>
+                <h3>Reuniões</h3>
+                <p>Online e presencial para entender suas ideias.</p>
+              </article>
+
+              <article class="workflow-item">
+                <div class="workflow-icon">〈/〉</div>
+                <h3>Desenvolvimento</h3>
+                <p>HTML, CSS e JavaScript.</p>
+              </article>
+
+              <article class="workflow-item">
+                <div class="workflow-icon">⚙</div>
+                <h3>Tecnologias</h3>
+                <p>Node.js, React e ferramentas modernas.</p>
+              </article>
+
+              <article class="workflow-item">
+                <div class="workflow-icon">☁</div>
+                <h3>Hospedagem</h3>
+                <p>Auxílio na escolha de domínio e hospedagem.</p>
+              </article>
+
+              <article class="workflow-item">
+                <div class="workflow-icon">◇</div>
+                <h3>Manutenção</h3>
+                <p>Suporte e evolução do projeto.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="line"></div>
+
+      <!-- PORTFÓLIO -->
+
+      <section class="section portfolio" id="portfolio">
+        <div class="container">
+          <div class="portfolio-header reveal">
+            <div>
+              <h2 class="section-title">Nosso <span>Portfólio.</span></h2>
+
+              <p class="section-description">
+                Conheça os projetos que desenvolvemos para transformar ideias em
+                experiências digitais.
+              </p>
+            </div>
+          </div>
+
+          <article class="project-card reveal">
+            <div class="project-logo">
+              <!-- Troque pelo logo real da IEV -->
+
+              <img
+                src="https://placehold.co/400x250/ffffff/075398?text=Instituto+Espaco+Vida"
+                alt="Logo Instituto Espaço Vida"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-info">
+              <span class="project-tag"> ONG · PROJETO INSTITUCIONAL </span>
+
+              <h3>Instituto Espaço Vida (IEV)</h3>
+
+              <p>
+                Site institucional desenvolvido para apresentar os serviços,
+                projetos, ações e informações do Instituto Espaço Vida,
+                promovendo a inclusão, educação, saúde e acolhimento.
+              </p>
+
+              <a
+                href="https://institutoespacovida.org/"
+                class="button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ↗ Acesse o projeto
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="line"></div>
+
+      <!-- EQUIPE -->
+
+      <section class="section team" id="equipe">
+        <div class="container team-content">
+          <div class="reveal">
+            <h2 class="section-title">Conheça nossa <span>equipe.</span></h2>
+
+            <p class="section-description">
+              Cinco estudantes unidos pela tecnologia, criatividade e vontade de
+              transformar ideias em soluções digitais.
+            </p>
+          </div>
+
+          <div class="team-grid">
+            <!-- INTEGRANTE 1 -->
+
+            <article class="member-card reveal">
+              <img
+                class="member-photo"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43b?auto=format&fit=crop&w=500&q=75"
+                alt="Foto de Karlos Henrique"
+                loading="lazy"
+              />
+
+              <div class="member-info">
+                <h3>Karlos Henrique</h3>
+
+                <p class="member-age">17 anos</p>
+
+                <span class="member-role"> Desenvolvedor Full Stack </span>
+
+                <p class="member-description">
+                  Responsável pelo desenvolvimento de soluções web e integração
+                  entre interfaces e sistemas.
+                </p>
+
+                <div class="member-links">
+                  <a
+                    href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Karlos"
+                    >GitHub ↗</a
+                  >
+                  <a href="#" aria-label="Portfólio de Karlos">Portfólio ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- INTEGRANTE 2 -->
+
+            <article class="member-card reveal">
+              <img
+                class="member-photo"
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=75"
+                alt="Foto de Lucas Gabriel"
+                loading="lazy"
+              />
+
+              <div class="member-info">
+                <h3>Lucas Gabriel</h3>
+
+                <p class="member-age">17 anos</p>
+
+                <span class="member-role"> Desenvolvedor Frontend </span>
+
+                <p class="member-description">
+                  Atua na construção de interfaces, experiências visuais e
+                  responsividade dos projetos.
+                </p>
+
+                <div class="member-links">
+                  <a
+                    href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Lucas"
+                    >GitHub ↗</a
+                  >
+                  <a href="#" aria-label="Portfólio de Lucas">Portfólio ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- INTEGRANTE 3 -->
+
+            <article class="member-card reveal">
+              <img
+                class="member-photo"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=75"
+                alt="Foto de Matheus Silva"
+                loading="lazy"
+              />
+
+              <div class="member-info">
+                <h3>Matheus Silva</h3>
+
+                <p class="member-age">17 anos</p>
+
+                <span class="member-role"> Desenvolvedor Backend </span>
+
+                <p class="member-description">
+                  Trabalha com lógica de sistemas, APIs, organização de dados e
+                  funcionalidades.
+                </p>
+
+                <div class="member-links">
+                  <a
+                    href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Matheus"
+                    >GitHub ↗</a
+                  >
+                  <a href="#" aria-label="Portfólio de Matheus">Portfólio ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- INTEGRANTE 4 -->
+
+            <article class="member-card reveal">
+              <img
+                class="member-photo"
+                src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=500&q=75"
+                alt="Foto de Pedro Henrique"
+                loading="lazy"
+              />
+
+              <div class="member-info">
+                <h3>Pedro Henrique</h3>
+
+                <p class="member-age">18 anos</p>
+
+                <span class="member-role"> Designer UI/UX </span>
+
+                <p class="member-description">
+                  Desenvolve conceitos visuais, identidade gráfica e experiência
+                  dos usuários.
+                </p>
+
+                <div class="member-links">
+                  <a
+                    href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Pedro"
+                    >GitHub ↗</a
+                  >
+                  <a href="#" aria-label="Portfólio de Pedro">Portfólio ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- INTEGRANTE 5 -->
+
+            <article class="member-card reveal">
+              <img
+                class="member-photo"
+                src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=500&q=75"
+                alt="Foto de Thiago Santos"
+                loading="lazy"
+              />
+
+              <div class="member-info">
+                <h3>Thiago Santos</h3>
+
+                <p class="member-age">18 anos</p>
+
+                <span class="member-role"> DevOps & Suporte </span>
+
+                <p class="member-description">
+                  Auxilia na infraestrutura, publicação dos projetos e
+                  manutenção técnica.
+                </p>
+
+                <div class="member-links">
+                  <a
+                    href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Thiago"
+                    >GitHub ↗</a
+                  >
+                  <a href="#" aria-label="Portfólio de Thiago">Portfólio ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="line"></div>
+
+    <!-- ==============================
+         FOOTER - OCEANO PROFUNDO
+    ============================== -->
+
+    <footer class="ocean-footer" id="contato">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- MARCA -->
+
+          <div>
+            <a href="#inicio" class="brand footer-brand">
+              <svg
+                viewBox="0 0 100 120"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Logo ColdyLabs"
+              >
+                <polygon points="50,2 96,43 50,118 4,43" fill="#38aaff" />
+                <polygon points="50,2 96,43 50,58 4,43" fill="#f3f8ff" />
+                <polygon points="50,2 50,58 4,43" fill="#9bdcff" />
+                <polygon points="50,58 96,43 50,118" fill="#075398" />
+                <polygon points="50,58 4,43 50,118" fill="#1688d8" />
+                <polygon points="50,2 50,58 96,43" fill="#d9f3ff" />
+              </svg>
+
+              <div>
+                <div class="brand-name">Coldy<span>Labs</span></div>
+              </div>
+            </a>
+
+            <p class="footer-description">
+              A ColdyLabs é uma startup de tecnologia especializada na criação
+              de sites para ONGs e empresas de pequeno porte.
+            </p>
+
+            <div class="footer-social">
+              <a
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+              >
+                ◉
+              </a>
+
+              <a href="mailto:contato@coldylabs.com" aria-label="E-mail"> ✉ </a>
+
+              <a
+                href="https://instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                ◎
+              </a>
+            </div>
+          </div>
+
+          <!-- NAVEGAÇÃO -->
+
+          <div>
+            <h3 class="footer-title">Navegação</h3>
+
+            <div class="footer-links">
+              <a href="#inicio">Início</a>
+              <a href="#sobre">Nos conheça melhor</a>
+              <a href="#portfolio">Portfólio</a>
+              <a href="#equipe">Nossa equipe</a>
+            </div>
+          </div>
+
+          <!-- INFORMAÇÕES -->
+
+          <div>
+            <h3 class="footer-title">Sobre a ColdyLabs</h3>
+
+            <div class="footer-links">
+              <p>Projeto em desenvolvimento desde 2026.</p>
+
+              <p>Tecnologia, criatividade e compromisso com cada projeto.</p>
+
+              <a href="mailto:contato@coldylabs.com"> contato@coldylabs.com </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            © <span id="currentYear">2026</span> ColdyLabs. Todos os direitos
+            reservados.
+          </p>
+
+          <p>Desenvolvido com tecnologia e criatividade.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==============================
+         BOTÕES DE ACESSIBILIDADE
+    ============================== -->
+
+    <div class="accessibility-buttons">
+      <button
+        id="librasButton"
+        title="Acessibilidade em Libras"
+        aria-label="Acessibilidade em Libras"
+      >
+        🤟
+      </button>
+
+      <button
+        id="accessibilityButton"
+        title="Acessibilidade"
+        aria-label="Aumentar tamanho da fonte"
+      >
+        A+
+      </button>
+
+      <button id="backToTop" title="Voltar ao topo" aria-label="Voltar ao topo">
+        ↑
+      </button>
+    </div>
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
+    <script>
+      // ==============================
+      // MENU HAMBÚRGUER
+      // ==============================
+
+      const menu = document.getElementById("menu");
+      const menuToggle = document.getElementById("menuToggle");
+      const menuClose = document.getElementById("menuClose");
+      const menuOverlay = document.getElementById("menuOverlay");
+
+      function openMenu() {
+        menu.classList.add("active");
+        menuOverlay.classList.add("active");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMenu() {
+        menu.classList.remove("active");
+        menuOverlay.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      menuToggle.addEventListener("click", openMenu);
+      menuClose.addEventListener("click", closeMenu);
+      menuOverlay.addEventListener("click", closeMenu);
+
+      // Fecha o menu ao clicar em uma opção
+
+      document.querySelectorAll(".menu nav a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      // ==============================
+      // PESQUISA
+      // ==============================
+
+      const searchToggle = document.getElementById("searchToggle");
+      const searchBox = document.getElementById("searchBox");
+      const searchInput = document.getElementById("searchInput");
+      const searchSubmit = document.getElementById("searchSubmit");
+
+      searchToggle.addEventListener("click", () => {
+        searchBox.classList.toggle("active");
+
+        if (searchBox.classList.contains("active")) {
+          searchInput.focus();
+        }
+      });
+
+      function performSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (!query) return;
+
+        const searchableSections = [
+          ...document.querySelectorAll("main section"),
+        ];
+
+        let found = false;
+
+        for (const section of searchableSections) {
+          const text = section.innerText.toLowerCase();
+
+          if (text.includes(query)) {
+            section.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          alert("Nenhum resultado encontrado para: " + query);
+        }
+
+        searchBox.classList.remove("active");
+      }
+
+      searchSubmit.addEventListener("click", performSearch);
+
+      searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          performSearch();
+        }
+      });
+
+      // ==============================
+      // ANIMAÇÃO AO ROLAR
+      // ==============================
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+        },
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+
+      // ==============================
+      // BOTÃO VOLTAR AO TOPO
+      // ==============================
+
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 500) {
+          backToTop.classList.add("visible");
+        } else {
+          backToTop.classList.remove("visible");
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      // ==============================
+      // ACESSIBILIDADE: FONTE
+      // ==============================
+
+      const accessibilityButton = document.getElementById(
+        "accessibilityButton",
+      );
+
+      let fontSize = 100;
+
+      accessibilityButton.addEventListener("click", () => {
+        fontSize += 10;
+
+        if (fontSize > 140) {
+          fontSize = 100;
+        }
+
+        document.documentElement.style.fontSize = fontSize + "%";
+
+        accessibilityButton.textContent =
+          fontSize === 100 ? "A+" : fontSize + "%";
+      });
+
+      // ==============================
+      // BOTÃO LIBRAS
+      // ==============================
+
+      const librasButton = document.getElementById("librasButton");
+
+      librasButton.addEventListener("click", () => {
+        alert("O recurso de tradução em Libras será integrado futuramente.");
+      });
+
+      // ==============================
+      // ANO AUTOMÁTICO
+      // ==============================
+
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+  </body>
+</html>
